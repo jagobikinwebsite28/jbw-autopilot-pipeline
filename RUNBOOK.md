@@ -21,7 +21,7 @@ Semua post di atas 300 views adalah reel non-AI tentang inovasi toko fisik (menu
 2. Topik reel: inovasi non-AI yang kelihatan di toko fisik (tata letak, rak, layanan, antrean, kasir). Topik AI masuk carousel.
 3. Dua detik pertama: cover berisi janji manfaat untuk pemilik (contoh: "Rak yang bikin pembeli nggak keliling toko"), lalu langsung hook.
 4. Visual berganti di setiap kalimat supaya penonton bertahan sampai akhir.
-5. Penutup topik non-AI: pertanyaan dua kubu ("Kamu tim A, atau tim B? Tulis di komentar.").
+5. Penutup reel (aturan Sasq sejak 3 Des 2026): ajakan FOLLOW, bukan ajakan komentar. Kalimat terakhir naskah: "Follow akun ini buat konten khusus para pemilik bisnis." (boleh variasi kecil, tetap: follow + khusus pemilik bisnis). Pertanyaan dua kubu dan "Tulis di komentar" tidak dipakai lagi di reel.
 
 ## Naskah: alur wajib (reel dan carousel)
 Tujuan konten: pemilik bisnis paham apa yang terjadi, dapat pembelajaran, dan tahu apa yang bisa ditiru. Bukan sekadar menyampaikan berita.
@@ -31,7 +31,7 @@ Tujuan konten: pemilik bisnis paham apa yang terjadi, dapat pembelajaran, dan ta
 4. Fakta: hasil atau angka, selalu "menurut <pihak>".
 5. Pembelajaran: satu prinsip yang bisa ditiru plus manfaatnya bagi pemilik bisnis. Di reel diawali kata "Pembelajarannya:". Di carousel jadi satu slide berlabel "Pembelajaran". Bukan mengulang fakta.
 6. Contoh Indonesia: prinsip tadi diterapkan di bisnis lokal yang konkret, sampai langkah yang bisa dicoba minggu ini.
-7. Penutup: CTA sesuai aturan prompt.
+7. Penutup: CTA sesuai aturan prompt. Reel: ajakan follow untuk konten khusus para pemilik bisnis (lihat Pola konten nomor 5). Caption reel ditutup dengan CTA yang sama: "Follow @jagobikinwebsite_official buat konten khusus para pemilik bisnis 👇".
 Carousel (8 slide): hook, konteks, 2-3 slide cara kerja, Pembelajaran, contoh Indonesia, CTA.
 
 ### Cek naskah sebelum TTS (semua harus lolos, kalau tidak tulis ulang)
@@ -61,12 +61,13 @@ Gaya lama (build.py + scenes.mjs.txt, examples/asda_*, superdry_*) tidak dipakai
    Cek batas kalimat: kecepatan tiap kalimat (suku kata/detik) harus dalam ±35% dari median. Kalau ada yang menyimpang, cek jeda dengan `ffmpeg -af silencedetect`; kalau batasnya jelas, betulkan start kalimat itu, kalau tidak, ulangi TTS.
 2. Folder kerja berisi narration.wav, timing.json, shots.js, cues.py. Waktu di shots.js dan cues.py = detik video: `S(i)` = awal kalimat ke-i (otomatis dari timing.json, sudah termasuk cover L0 = 1,2 detik), `END` = akhir video. Jangan mengetik detik manual; cue di dalam kalimat = `lt` relatif terhadap awal adegan.
 3. Tulis shots.js mengikuti contoh: `SHOTS.push({start, end, tr: 'whip' | 'cut', draw(ctx, lt, t)})`.
-   - Adegan pertama `start: 0, end: S(0)` = COVER: janji manfaat untuk pemilik (card biru + pill oranye), adegan terakhir `end: END`.
+   - Adegan pertama `start: 0, end: S(0)` = COVER: janji manfaat untuk pemilik (card biru + pill oranye).
+   - Adegan terakhir = ajakan follow, selalu pakai helper: `SHOTS.push({ start: S(n), end: END, tr: 'cut', draw(ctx, lt, t) { followScene(ctx, lt, t, tTap); } });` dengan n = kalimat follow, tTap = detik (relatif adegan) saat kata "follow" diucapkan (biasanya 0,3 sampai 0,6). Di cues.py: `place(sfx, pop(700), S(n) + tTap, .45); place(sfx, sparkle_sfx(), S(n) + tTap + .05, .35)`. (Adegan dua kubu di contoh Whole Foods adalah gaya lama sebelum aturan follow.)
    - Sekitar 10-13 adegan, satu ide baru = adegan baru, biasanya satu kalimat per adegan. Tiap adegan: kamera `cam = {x, y, z, r}` dengan `handheld(t)` dan push-in pelan (`kf`), latar `streetBG` / `interiorBG` / langit, lalu stickman `drawStick(ctx, C(OWNER, {x, y, s, face, arms, legs}))`, props (`drawStore`, `drawShelf`, `shelfOfLocal`, `prod*`, `priceTag`, `mapPin`, `calCard`, `bulb`, `heart`, `tinyHouse`, `miniTruck`, `skyline`, `flagUS`), lalu teks layar `SCR(ctx); pill(...)` / `bigText(...)` / `card(...)` dengan muncul `pk(lt, t0)`.
    - Karakter: OWNER (pemilik, biru + celemek), BUYER / BUYER2 (pembeli), CLERK (staf), NEIGH / NEIGH2 (tetangga/mitra). Ekspresi lewat `face: {eyes: 'normal'|'wide'|'happy'|'squint', mouth: 'smile'|'grin'|'o'|'flat'|'frown'|'teeth', look: [x, y], browUp, browAng}`. Jalan: `legs: walkLegs(t), arms: walkArms(t)`. Sorak: `arms: {L: [2.8, .2], R: [2.8, .2]}`.
    - Minimal 2 close-up wajah besar (stickman s 1100-1450, kaki di luar frame) di momen emosi: masalah di hook dan "Pembelajaran" (bohlam menyala).
    - Teks layar singkat (label/pill), kata yang sama dengan yang diucapkan. TANPA subtitle kata per kata (fitur caption mesin aslinya dimatikan: WORDS kosong). Tanpa chip sumber, tanpa logo merek asli, tanpa wajah tokoh nyata.
-   - Area aman Instagram: teks dan wajah di x 100-980, y 220-1500. Penutup "tulis di komentar" maksimal y 1450.
+   - Area aman Instagram: teks dan wajah di x 100-980, y 220-1500.
    - Props baru untuk topik lain: tulis fungsi di shots.js (atau tambahkan ke sf/web/jbw.js kalau berguna untuk reel berikutnya). Gaya: `fillStroke(ctx, warna, 5-6)` untuk garis tinta, bayangan lewat `card`.
 4. Tulis cues.py (contoh: examples/wholefoods_sf_cues.py): `place(sfx, whoosh(.36), S(i) - .22, .35)` di tiap transisi whip, pop/tick/chime/thud/sparkle_sfx/boing di momen visual. Musik: `playful(0, END - .5, DMAJ, .8)` (default kalau cues.py tidak menulis musik), boleh swell `strings(...)` + glock di Pembelajaran.
 5. QA: `bash build_sf.sh <folder> stills t1,t2,...` (satu waktu di tiap kalimat, S(i)+1,5) lalu baca `<folder>/qa/sheet.png`: tumpang tindih, teks terpotong, wajah stickman tertutup teks/benda, teks di area aman, teks layar = kata yang diucapkan. Perbaiki lalu ulangi.

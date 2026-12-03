@@ -152,7 +152,7 @@ SHOTS.push({ start: S(11), end: S(12), tr: 'whip', draw(ctx, lt, t) {
   drawStick(ctx, C(OWNER, { x: 840, y: GY + 170, s: 560, face: { eyes: 'happy', mouth: 'grin', look: [-1, 0] }, arms: { L: lt < 1.4 ? { ik: [-.45, -.75], bend: 1 } : [2.5, .3], R: [.9, -2.2] } }));
   SCR(ctx); pill(ctx, 'satu rak paling depan', 540, 290, 56, '#fff', INK, pk(lt, .1));
 } });
-// s12-s13: dua kubu + tulis di komentar
+// s12-s13: dua kubu + tulis di komentar (GAYA LAMA: sejak 3 Des 2026 penutup reel = followScene(), lihat RUNBOOK)
 SHOTS.push({ start: S(12), end: END, tr: 'cut', draw(ctx, lt, t) {
   const hh = handheld(t, 3); const cam = { x: 540 + hh[0], y: 1000 + hh[1], z: 1 };
   applyCam(ctx, cam, .1); drawSky(ctx, '#ffe7c2', '#fff6e6', -400, 1600);

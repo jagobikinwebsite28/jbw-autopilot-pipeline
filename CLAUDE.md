@@ -19,6 +19,7 @@ Dia akan melampirkan naskah. Buat WAV dengan perintah di atas (voice sesuai perm
 - TANPA HOST: tidak ada wajah, foto orang, atau video orang bicara di konten. Reel = animasi stick-figure (STANDAR sejak 3 Des 2026: `bash build_sf.sh`, contoh examples/wholefoods_sf_shots.js + wholefoods_sf_cues.py, lihat RUNBOOK), suara maksimal 57 detik.
 - Jangan membuat video atau gambar lewat Gemini Omni atau model generatif lain kecuali Sasq minta. Gemini hanya untuk TTS.
 - Jangan posting langsung; selalu terjadwal lewat Tebar. Konfirmasi dulu ke Sasq sebelum menjadwalkan, kecuali run dari scheduled task harian.
+- Penutup reel = ajakan follow ("Follow akun ini buat konten khusus para pemilik bisnis"), bukan ajakan komentar. Adegan terakhir pakai followScene() dari sf/web/jbw.js.
 - Bahasa Indonesia santai, tanpa m-dash.
 
 ## Peralatan

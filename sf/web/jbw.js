@@ -145,3 +145,36 @@ function shelfOfLocal(ctx, x, y, w, h, lt, t0 = -9, n = 4) {
   }
 }
 
+
+// ---- penutup standar: ajakan FOLLOW (aturan Sasq 3 Des 2026, menggantikan "tulis di komentar") ----
+// Pakai sebagai adegan terakhir: SHOTS.push({ start: S(n), end: END, tr: 'cut', draw(ctx, lt, t) { followScene(ctx, lt, t, 1.2); } });
+// tTap = detik (relatif adegan) saat tombol Follow ditekan; samakan dengan kata "follow" di kalimat penutup.
+function followScene(ctx, lt, t, tTap = 1.2) {
+  const hh = handheld(t, 3); const cam = { x: 540 + hh[0], y: 1000 + hh[1], z: kf(lt, [[0, 1.0], [4, 1.05]]) };
+  applyCam(ctx, cam, .1); drawSky(ctx, '#3f7be0', '#a9d4f5', -400, 1800);
+  applyCam(ctx, cam, .3); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + t * .15; line(ctx, 540, 820, 540 + Math.cos(a) * 1600, 820 + Math.sin(a) * 1600, 90, 'rgba(255,255,255,.07)'); }
+  applyCam(ctx, cam, 1);
+  const tapped = lt > tTap;
+  // kartu profil
+  const s = pk(lt, .1, .4); if (s > 0) { ctx.save(); ctx.translate(540, 760); ctx.scale(s, s);
+    card(ctx, -400, -260, 800, 520, '#fff', 44, 7);
+    circle(ctx, 0, -130, 92); fillStroke(ctx, BLUE, 7); circle(ctx, 0, -130, 106); ctx.lineWidth = 9; ctx.strokeStyle = ORANGE; ctx.stroke();
+    text(ctx, 'JBW', 0, -126, 64, '#fff');
+    text(ctx, 'Jago Bikin Website', 0, 10, 54, INK); text(ctx, '@jagobikinwebsite_official', 0, 66, 34, '#6b6570', null, 0, 'Poppins', 700);
+    const bs = tapped ? 1 + .12 * Math.max(0, 1 - (lt - tTap) * 5) : 1 - .06 * clamp((lt - tTap + .12) / .12);
+    ctx.save(); ctx.translate(0, 170); ctx.scale(bs, bs);
+    rrect(ctx, -230, -52, 460, 104, 52); fillStroke(ctx, tapped ? '#e9e6ee' : BLUE, 6);
+    text(ctx, tapped ? '✓ Mengikuti' : '+ Follow', 0, 4, 52, tapped ? INK : '#fff');
+    ctx.restore(); ctx.restore(); }
+  // jari menekan tombol
+  if (lt > tTap - .8 && lt < tTap + .9) { const k = kf(lt, [[tTap - .8, 0], [tTap - .05, 1], [tTap + .15, .92], [tTap + .9, 1]]);
+    const hx = lerp(900, 600, k), hy = lerp(1300, 960, k); ctx.save(); ctx.translate(hx, hy); ctx.rotate(-.5);
+    rrect(ctx, -26, -10, 52, 130, 26); fillStroke(ctx, '#f6f2ea', 6); rrect(ctx, -46, 60, 92, 120, 40); fillStroke(ctx, '#f6f2ea', 6); ctx.restore(); }
+  if (tapped) { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, d = 120 + (lt - tTap) * 420, al = clamp(1 - (lt - tTap) / .9); if (al > 0) { ctx.save(); ctx.globalAlpha = al; heart(ctx, 540 + Math.cos(a) * d * 1.4, 930 + Math.sin(a) * d * .7, .55, i % 2 ? RED : ORANGE); ctx.restore(); } } }
+  // pemilik bisnis bersorak
+  [[230, OWNER], [850, NEIGH]].forEach(([x, who], i) => { const j = tapped ? -Math.abs(Math.sin((lt - tTap) * 7 + i)) * 40 : 0;
+    drawStick(ctx, C(who, { x, y: 1480 + j, s: 380, face: { eyes: tapped ? 'happy' : 'normal', mouth: tapped ? 'grin' : 'smile', look: [i ? -1 : 1, -.4] }, arms: tapped ? { L: [2.8, .2], R: [2.8, .2] } : { L: [.3, -.1], R: [1.9, -.4] } })); });
+  SCR(ctx);
+  bigText(ctx, 'follow buat konten', 540, 250, 80, '#fff', pk(lt, .05));
+  pill(ctx, 'khusus para pemilik bisnis', 540, 370, 56, ORANGE, '#fff', pk(lt, .35));
+}
