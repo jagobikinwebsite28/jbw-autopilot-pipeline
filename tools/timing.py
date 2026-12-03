@@ -1,7 +1,7 @@
 # Sentence timing from a TTS narration + its script. usage: python3 timing.py narration.wav script.txt > timing.json
 import sys, re, json, subprocess
 wav, scr = sys.argv[1:3]
-text = open(scr).read().strip()
+text = re.sub(r'["“”]', '', open(scr).read()).strip()  # tanda kutip setelah ? atau ! merusak pemisahan kalimat
 sents = [s.strip() for s in re.split(r'(?<=[.?!])\s+', text.replace('\n', ' ')) if s.strip()]
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', wav], capture_output=True, text=True).stdout)
 out = subprocess.run(['ffmpeg', '-i', wav, '-af', 'silencedetect=n=-38dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr

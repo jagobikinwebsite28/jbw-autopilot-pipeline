@@ -2,6 +2,12 @@
 
 Runbook untuk scheduled task cloud. Semua jalan di sandbox cloud, tidak butuh laptop Sasq.
 
+## Jadwal (sejak 3 Des 2026, permintaan Sasq)
+- Scheduled task MINGGUAN tiap Minggu 10.17 WIB membuat konten Senin sampai Sabtu (12 post: carousel 07.00 + reel 19.00 per hari). Hari Minggu tidak ada konten.
+- Kerjakan per hari berurutan; tiap post langsung di-upload dan dijadwalkan begitu jadi (cek `list_posts status=scheduled` dulu supaya tidak dobel, worker sering restart).
+- Sasq meninjau di hari Minggu. Perubahan lewat chat ("ganti post Rabu reel", "batalkan carousel Jumat") atau batalkan langsung di Tebar.
+- Carousel memakai format pemenang A/B (checklist cek diri, examples/ab3_checklist_slides.mjs.txt).
+
 ## ATURAN WAJIB
 - TANPA HOST. Tidak ada wajah, foto orang, atau video orang bicara. Reel = animasi stick-figure penuh (build_sf.sh).
 - Jangan membuat video lewat Gemini Omni atau model video lain. Gemini hanya untuk TTS.
@@ -58,7 +64,8 @@ Gaya lama (build.py + scenes.mjs.txt, examples/asda_*, superdry_*) tidak dipakai
 0. DURASI: suara maksimal 57 detik (sekitar 110-125 kata, 12-15 kalimat pendek). Kalau lebih, pendekkan naskah lalu buat ulang suara. Jangan mempercepat atau memotong suara.
 1. `python3 tools/timing.py narration.wav naskah_bersih.txt > timing.json` (timing kalimat).
    SINKRON SUARA-VISUAL (wajib): tulis naskah_bersih.txt satu kalimat pendek per baris, satu kalimat = satu momen visual. Daftar dipecah jadi kalimat terpisah. Jangan taruh cue penting di tengah kalimat panjang.
-   Cek batas kalimat: kecepatan tiap kalimat (suku kata/detik) harus dalam ±35% dari median. Kalau ada yang menyimpang, cek jeda dengan `ffmpeg -af silencedetect`; kalau batasnya jelas, betulkan start kalimat itu, kalau tidak, ulangi TTS.
+   Tanda kutip (" “ ”) dibuang otomatis oleh timing.py (kutip setelah ? atau ! dulu menggabungkan dua kalimat). Tetap lebih aman menulis naskah_bersih.txt tanpa tanda kutip.
+   Cek batas kalimat: kecepatan tiap kalimat (suku kata/detik) harus dalam ±35% dari median (normal sekitar 5 sampai 6,5 suku kata/detik). Kalau ada yang menyimpang, cek jeda dengan `ffmpeg -af silencedetect`; kalau batasnya jelas, betulkan start kalimat itu, kalau tidak, ulangi TTS.
 2. Folder kerja berisi narration.wav, timing.json, shots.js, cues.py. Waktu di shots.js dan cues.py = detik video: `S(i)` = awal kalimat ke-i (otomatis dari timing.json, sudah termasuk cover L0 = 1,2 detik), `END` = akhir video. Jangan mengetik detik manual; cue di dalam kalimat = `lt` relatif terhadap awal adegan.
 3. Tulis shots.js mengikuti contoh: `SHOTS.push({start, end, tr: 'whip' | 'cut', draw(ctx, lt, t)})`.
    - Adegan pertama `start: 0, end: S(0)` = COVER: janji manfaat untuk pemilik (card biru + pill oranye).
