@@ -3,14 +3,14 @@
 Runbook untuk scheduled task cloud. Semua jalan di sandbox cloud, tidak butuh laptop Sasq.
 
 ## ATURAN WAJIB
-- TANPA HOST. Tidak ada wajah, foto orang, atau video orang bicara. Reel = animasi stickman penuh.
+- TANPA HOST. Tidak ada wajah, foto orang, atau video orang bicara. Reel = animasi stick-figure penuh (build_sf.sh).
 - Jangan membuat video lewat Gemini Omni atau model video lain. Gemini hanya untuk TTS.
 - Jangan pernah posting langsung. Selalu terjadwal lewat mcp__Tebar__create_post.
 - Jangan pernah mencetak, menulis, atau melaporkan isi GEMINI_API_KEY.
 
 ## Persiapan
 1. Masuk ke folder repo ini (cari dengan `find / -name RUNBOOK.md -path '*jbw-autopilot-pipeline*' 2>/dev/null | head -1`).
-2. `bash setup.sh` (ffmpeg, numpy, @napi-rs/canvas).
+2. `bash setup.sh` (ffmpeg, numpy, scipy, soundfile, @napi-rs/canvas; Playwright + Chromium sudah ada di sandbox cloud).
 3. Folder kerja: buat folder baru per konten, salin `fonts/*.ttf` ke sana dan symlink `node_modules` dari repo. Font dimuat dari `./` saat render.
 
 ## Pola konten yang terbukti (analisis post di atas 300 views, 25 Nov 2026)
@@ -51,18 +51,27 @@ Contoh naskah yang benar (B&M, 19 Nov 2026): "Mau ubah tata letak toko, tapi tak
 - Exit 3 = saldo Gemini dan OpenRouter sama-sama habis: jangan posting apa pun, minta Sasq top up di https://ai.studio/projects atau https://openrouter.ai/settings/credits.
 - Suara dipakai utuh satu file. QA: kalau 5 detik pertama datar, perpendek kalimat hook lalu buat ulang seluruh suara sekali.
 
-## Reel (1080x1920): animasi stickman (gaya standar; motion graphics dicoba 25-27 Nov 2026 dan tidak dipakai lagi)
-Contoh terbaru (sudah pakai sudut pandang pemilik dan sinkron per kalimat): examples/asda_synced_scenes.mjs.txt + examples/asda_naskah.txt, examples/superdry_synced_scenes.mjs.txt + examples/superdry_naskah.txt. Contoh lama: examples/bm_wigan_synced_scenes.mjs.txt.
+## Reel (1080x1920): animasi stick-figure (STANDAR sejak 3 Des 2026, dipilih Sasq)
+Mesin: `sf/` (diturunkan dari github.com/artemnovitckii/claude-animation-skills, skill stick-figure, lisensi MIT di sf/LICENSE) + `build_sf.sh`. Gaya: warna cerah, garis tinta tebal, stickman kepala besar dengan ekspresi, kamera selalu bergerak pelan (handheld + push-in), transisi whip dengan motion blur, close-up wajah di momen emosi, musik ceria + SFX dibuat dari kode.
+Contoh utama: examples/wholefoods_sf_shots.js + examples/wholefoods_sf_cues.py (reel Whole Foods, naskah: examples/wholefoods_naskah.txt). Props dan helper JBW ada di sf/web/jbw.js; karakter di sf/web/chars.js; primitif di sf/web/lib.js dan sf/web/env.js.
+Gaya lama (build.py + scenes.mjs.txt, examples/asda_*, superdry_*) tidak dipakai lagi kecuali Sasq minta.
 0. DURASI: suara maksimal 57 detik (sekitar 110-125 kata, 12-15 kalimat pendek). Kalau lebih, pendekkan naskah lalu buat ulang suara. Jangan mempercepat atau memotong suara.
 1. `python3 tools/timing.py narration.wav naskah_bersih.txt > timing.json` (timing kalimat).
    SINKRON SUARA-VISUAL (wajib): tulis naskah_bersih.txt satu kalimat pendek per baris, satu kalimat = satu momen visual. Daftar dipecah jadi kalimat terpisah. Jangan taruh cue penting di tengah kalimat panjang.
    Cek batas kalimat: kecepatan tiap kalimat (suku kata/detik) harus dalam ±35% dari median. Kalau ada yang menyimpang, cek jeda dengan `ffmpeg -af silencedetect`; kalau batasnya jelas, betulkan start kalimat itu, kalau tidak, ulangi TTS.
-   Di awal scenes.mjs.txt tempel `const ST = [<start tiap kalimat dari timing.json>]; const S = i => V(ST[i]);` lalu SEMUA cue memakai S(i) (atau S(i)+offset kecil di dalam kalimat yang sama). Jangan mengetik detik manual.
-2. Tulis scenes.mjs.txt mengikuti contoh di atas (scene(a, b, fn), sfx(...), person(...) untuk stickman, writeOn untuk judul). Cover berjudul di 1,2 detik pertama berisi janji manfaat untuk pemilik. Layar penuh animasi. Tanpa subtitle, tanpa chip sumber, tanpa logo merek asli, tanpa wajah tokoh nyata. Nama konstanta/props diberi awalan unik (misal ad*, sd*) supaya tidak bentrok dengan lib_head.mjs (STAFF, OWNER, dll. sudah ada).
-3. Folder kerja: salin fonts/*.ttf, symlink node_modules, salin sfx.py dan narration.wav. `python3 build.py scenes.mjs.txt narration.wav render.mjs`.
-4. `node render.mjs frames t1,t2,...` untuk QA visual: satu frame di setiap kalimat (S(i)+1,5). Gabung jadi contact sheet (ffmpeg xstack) dan baca: tumpang tindih, teks terpotong, stickman tertutup benda, teks layar = kata yang diucapkan. Perbaiki.
-5. `node render.mjs video out.mp4`.
-(Pipeline motion graphics mg_head.mjs / tools/mg_build.sh masih ada di repo tapi tidak dipakai, kecuali Sasq minta.)
+2. Folder kerja berisi narration.wav, timing.json, shots.js, cues.py. Waktu di shots.js dan cues.py = detik video: `S(i)` = awal kalimat ke-i (otomatis dari timing.json, sudah termasuk cover L0 = 1,2 detik), `END` = akhir video. Jangan mengetik detik manual; cue di dalam kalimat = `lt` relatif terhadap awal adegan.
+3. Tulis shots.js mengikuti contoh: `SHOTS.push({start, end, tr: 'whip' | 'cut', draw(ctx, lt, t)})`.
+   - Adegan pertama `start: 0, end: S(0)` = COVER: janji manfaat untuk pemilik (card biru + pill oranye), adegan terakhir `end: END`.
+   - Sekitar 10-13 adegan, satu ide baru = adegan baru, biasanya satu kalimat per adegan. Tiap adegan: kamera `cam = {x, y, z, r}` dengan `handheld(t)` dan push-in pelan (`kf`), latar `streetBG` / `interiorBG` / langit, lalu stickman `drawStick(ctx, C(OWNER, {x, y, s, face, arms, legs}))`, props (`drawStore`, `drawShelf`, `shelfOfLocal`, `prod*`, `priceTag`, `mapPin`, `calCard`, `bulb`, `heart`, `tinyHouse`, `miniTruck`, `skyline`, `flagUS`), lalu teks layar `SCR(ctx); pill(...)` / `bigText(...)` / `card(...)` dengan muncul `pk(lt, t0)`.
+   - Karakter: OWNER (pemilik, biru + celemek), BUYER / BUYER2 (pembeli), CLERK (staf), NEIGH / NEIGH2 (tetangga/mitra). Ekspresi lewat `face: {eyes: 'normal'|'wide'|'happy'|'squint', mouth: 'smile'|'grin'|'o'|'flat'|'frown'|'teeth', look: [x, y], browUp, browAng}`. Jalan: `legs: walkLegs(t), arms: walkArms(t)`. Sorak: `arms: {L: [2.8, .2], R: [2.8, .2]}`.
+   - Minimal 2 close-up wajah besar (stickman s 1100-1450, kaki di luar frame) di momen emosi: masalah di hook dan "Pembelajaran" (bohlam menyala).
+   - Teks layar singkat (label/pill), kata yang sama dengan yang diucapkan. TANPA subtitle kata per kata (fitur caption mesin aslinya dimatikan: WORDS kosong). Tanpa chip sumber, tanpa logo merek asli, tanpa wajah tokoh nyata.
+   - Area aman Instagram: teks dan wajah di x 100-980, y 220-1500. Penutup "tulis di komentar" maksimal y 1450.
+   - Props baru untuk topik lain: tulis fungsi di shots.js (atau tambahkan ke sf/web/jbw.js kalau berguna untuk reel berikutnya). Gaya: `fillStroke(ctx, warna, 5-6)` untuk garis tinta, bayangan lewat `card`.
+4. Tulis cues.py (contoh: examples/wholefoods_sf_cues.py): `place(sfx, whoosh(.36), S(i) - .22, .35)` di tiap transisi whip, pop/tick/chime/thud/sparkle_sfx/boing di momen visual. Musik: `playful(0, END - .5, DMAJ, .8)` (default kalau cues.py tidak menulis musik), boleh swell `strings(...)` + glock di Pembelajaran.
+5. QA: `bash build_sf.sh <folder> stills t1,t2,...` (satu waktu di tiap kalimat, S(i)+1,5) lalu baca `<folder>/qa/sheet.png`: tumpang tindih, teks terpotong, wajah stickman tertutup teks/benda, teks di area aman, teks layar = kata yang diucapkan. Perbaiki lalu ulangi.
+6. Render: `bash build_sf.sh <folder>` lalu `<folder>/reel.mp4` (sekitar 2 menit render untuk 56 detik). Cek durasi dengan ffprobe dan 2-3 frame dari file final.
+(Pipeline lama build.py/lib_head.mjs dan motion graphics mg_head.mjs / tools/mg_build.sh masih ada di repo tapi tidak dipakai, kecuali Sasq minta.)
 
 ## A/B test carousel (28 Nov sampai 2 Des 2026)
 Carousel berita gaya v2 hampir tidak dapat jangkauan (0 sampai 9 per post, 0 simpan, 0 kirim). Sedang diuji 5 format carousel praktis gaya v3 (`python3 build_car.py slides.mjs.txt render_car.mjs --v3`, helper di car3_helpers.mjs), semua jam 07.00, 8 slide, penutup "simpan + kirim + tertarik":
