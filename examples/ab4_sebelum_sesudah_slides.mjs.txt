@@ -25,4 +25,4 @@ BA.forEach(([t, before, after, why], i) => slide(c => {
   box3(c, 80, 420, 920, 250, '#eceef2', '#9aa3b5', 3, 24); c.font = '28px PJS800'; c.fillStyle = '#8b93a5'; c.fillText('Sebelum', 115, 480); b3(c, before, 115, 555, 44, '#8b93a5', 850, 'PJS600');
   box3(c, 80, 720, 920, 440, '#fff', OR3, 5, 24); c.font = '28px PJS800'; c.fillStyle = OR3; c.fillText('Sesudah', 115, 780); b3(c, after, 115, 855, 42, NAVY, 850, 'PJS800', 1.36);
 }));
-slide(c => ctaSlide3(c, 'Simpan, contek pas nulis caption berikutnya.', 'Kirim ke teman yang jualan online.', 'Mau semua tulisan tokomu *rapi di satu website*?'));
+slide(c => ctaSlide3(c, 'Simpan, contek pas nulis caption berikutnya.', 'Kirim ke teman yang jualan online.'));

@@ -26,4 +26,4 @@ slide(c => {
   b3(c, 'Mulai dari tempat pembelimu paling sering datang:', 80, 360, 38, MUTE, 920);
   [['Pembeli lewat chat', 'WhatsApp Business'], ['Pembeli cari di Google', 'Google Bisnisku'], ['Butuh poster promo', 'Canva'], ['Sering pre-order', 'Google Formulir'], ['Bingung nulis caption', 'ChatGPT atau Gemini']].forEach(([a, b], i) => { const y = 470 + i * 150; box3(c, 80, y, 920, 120, '#fff', NAVY, 3, 20); c.font = '34px PJS600'; c.fillStyle = MUTE; c.fillText(a, 115, y + 72); c.font = '36px PJS800'; c.fillStyle = NAVY; c.textAlign = 'right'; c.fillText(b, 965, y + 72); c.textAlign = 'left'; });
 });
-slide(c => ctaSlide3(c, 'Simpan, biar gampang dicari pas mau mulai.', 'Kirim ke teman yang baru buka usaha.', 'Mau semua ini nyambung ke *website toko* sendiri?'));
+slide(c => ctaSlide3(c, 'Simpan, biar gampang dicari pas mau mulai.', 'Kirim ke teman yang baru buka usaha.'));

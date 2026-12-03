@@ -31,7 +31,7 @@ Tujuan konten: pemilik bisnis paham apa yang terjadi, dapat pembelajaran, dan ta
 4. Fakta: hasil atau angka, selalu "menurut <pihak>".
 5. Pembelajaran: satu prinsip yang bisa ditiru plus manfaatnya bagi pemilik bisnis. Di reel diawali kata "Pembelajarannya:". Di carousel jadi satu slide berlabel "Pembelajaran". Bukan mengulang fakta.
 6. Contoh Indonesia: prinsip tadi diterapkan di bisnis lokal yang konkret, sampai langkah yang bisa dicoba minggu ini.
-7. Penutup: CTA sesuai aturan prompt. Reel: ajakan follow untuk konten khusus para pemilik bisnis (lihat Pola konten nomor 5). Caption reel ditutup dengan CTA yang sama: "Follow @jagobikinwebsite_official buat konten khusus para pemilik bisnis 👇".
+7. Penutup: CTA = ajakan FOLLOW untuk konten khusus para pemilik bisnis, di reel DAN carousel (aturan Sasq sejak 3 Des 2026, menggantikan "tulis di komentar" dan "ketik tertarik di komentar"). Reel: lihat Pola konten nomor 5. Carousel: slide 8 `ctaSlide3(c, teksSimpan, teksKirim)` (default sudah berisi ajakan follow, jangan isi argumen ke-3/ke-4 dengan ajakan komentar). Caption reel dan carousel ditutup: "Follow @jagobikinwebsite_official buat konten khusus para pemilik bisnis 👇" (carousel tetap didahului ajakan simpan dan kirim).
 Carousel (8 slide): hook, konteks, 2-3 slide cara kerja, Pembelajaran, contoh Indonesia, CTA.
 
 ### Cek naskah sebelum TTS (semua harus lolos, kalau tidak tulis ulang)
@@ -75,7 +75,7 @@ Gaya lama (build.py + scenes.mjs.txt, examples/asda_*, superdry_*) tidak dipakai
 (Pipeline lama build.py/lib_head.mjs dan motion graphics mg_head.mjs / tools/mg_build.sh masih ada di repo tapi tidak dipakai, kecuali Sasq minta.)
 
 ## A/B test carousel (28 Nov sampai 2 Des 2026)
-Carousel berita gaya v2 hampir tidak dapat jangkauan (0 sampai 9 per post, 0 simpan, 0 kirim). Sedang diuji 5 format carousel praktis gaya v3 (`python3 build_car.py slides.mjs.txt render_car.mjs --v3`, helper di car3_helpers.mjs), semua jam 07.00, 8 slide, penutup "simpan + kirim + tertarik":
+Carousel berita gaya v2 hampir tidak dapat jangkauan (0 sampai 9 per post, 0 simpan, 0 kirim). Sedang diuji 5 format carousel praktis gaya v3 (`python3 build_car.py slides.mjs.txt render_car.mjs --v3`, helper di car3_helpers.mjs), semua jam 07.00, 8 slide, penutup waktu itu "simpan + kirim + tertarik" (sejak 3 Des: "simpan + kirim + follow"):
 - 28 Nov: prompt siap salin (examples/ab1_prompt_slides.mjs.txt), post 6e4f8c6f-8ad6-4146-b6f1-f6f2fc23bcfc
 - 29 Nov: daftar tools gratis (examples/ab2_tools_slides.mjs.txt), post f62930f6-cb8c-40ca-a440-8c9f89cba337
 - 30 Nov: checklist cek diri (examples/ab3_checklist_slides.mjs.txt), post 1520438b-04b8-438f-9587-1a91d781db85

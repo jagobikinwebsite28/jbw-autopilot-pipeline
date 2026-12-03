@@ -31,4 +31,4 @@ STEPS.forEach(([t, d, path, tip], i) => slide(c => {
   else { box3(c, 120, 640, 840, 130, '#fff', NAVY, 4, 20); c.font = '34px PJS600'; c.fillStyle = BL3; c.fillText('wa.me/c/62812xxxxxxx', 160, 720); ['bio Instagram', 'status WhatsApp', 'balasan cepat'].forEach((p, k) => { tick3(c, 140, 830 + k * 90, .8, true); c.font = '38px PJS800'; c.fillStyle = NAVY; c.fillText(p, 210, 868 + k * 90); }); }
   note3(c, tip, 80, 1200, 44, OR3, -.02);
 }));
-slide(c => ctaSlide3(c, 'Simpan, praktikkan pas lagi santai.', 'Kirim ke teman yang masih kirim foto satu-satu.', 'Mau katalogmu naik kelas jadi *website toko*?'));
+slide(c => ctaSlide3(c, 'Simpan, praktikkan pas lagi santai.', 'Kirim ke teman yang masih kirim foto satu-satu.'));

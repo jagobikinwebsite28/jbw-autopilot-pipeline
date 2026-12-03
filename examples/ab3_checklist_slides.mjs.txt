@@ -24,4 +24,4 @@ CK.forEach(([t, why, fix, ex], i) => slide(c => {
   else { box3(c, 80, y - 20, 920, 250, '#fff', NAVY, 3, 24); note3(c, i === 1 ? 'jendela = lampu studio gratis' : 'pembeli bisa cek tokomu asli', 120, y + 80, 52, BL3, -.03); note3(c, i === 1 ? 'pagi atau siang, tanpa flash' : 'sebelum transfer', 120, y + 150, 46, MUTE, -.03); }
   const fy = ex ? Math.max(1010, y + 640) : Math.max(1010, y + 290); box3(c, 80, fy, 920, 200, '#fff1e6', OR3, 4, 24); c.font = '30px PJS800'; c.fillStyle = OR3; c.fillText('Perbaiki hari ini', 115, fy + 58); b3(c, fix, 115, fy + 120, 36, NAVY, 850, 'PJS800');
 }));
-slide(c => ctaSlide3(c, 'Simpan, cek ulang tiap bulan.', 'Kirim ke teman yang jualan online.', 'Mau tokomu kelihatan *lebih meyakinkan* di internet?'));
+slide(c => ctaSlide3(c, 'Simpan, cek ulang tiap bulan.', 'Kirim ke teman yang jualan online.'));

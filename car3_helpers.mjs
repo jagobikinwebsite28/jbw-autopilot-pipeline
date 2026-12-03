@@ -67,11 +67,12 @@ function box3(c, x, y, w, h, fill = CARD3, stroke = NAVY, lw = 4, r = 24) { c.be
 function tick3(c, x, y, s = 1, on = true, col = OR3) { c.beginPath(); c.roundRect(x, y, 56 * s, 56 * s, 12 * s); c.lineWidth = 5 * s; c.strokeStyle = NAVY; c.stroke(); if (on) line(c, [[x + 12 * s, y + 30 * s], [x + 24 * s, y + 43 * s], [x + 46 * s, y + 14 * s]], 7 * s, col); }
 function tag3(c, x, y, t, bg = NAVY, fg = '#fff', size = 30) { c.font = `${size}px PJS800`; const w = c.measureText(t).width + 40; c.beginPath(); c.roundRect(x, y - size - 4, w, size + 26, 12); c.fillStyle = bg; c.fill(); c.fillStyle = fg; c.fillText(t, x + 20, y + 6); return x + w; }
 // slide penutup seragam untuk semua format A/B: simpan, kirim, CTA
-function ctaSlide3(c, saveT, sendT, q, btn = 'Ketik "tertarik" di komentar') {
+// Penutup carousel (aturan Sasq 3 Des 2026): simpan + kirim + FOLLOW, bukan "ketik tertarik di komentar".
+function ctaSlide3(c, saveT, sendT, q = 'Tiap hari, konten khusus para *pemilik bisnis*', btn = '+ Follow @jagobikinwebsite_official') {
   t3(c, 'Jangan cuma *dibaca*', 80, 260, 84, 920);
   saveIcon(c, 150, 470, 1.3, NAVY); b3(c, saveT, 250, 450, 40, NAVY, 740, 'PJS600');
   sendIcon(c, 150, 700, 1.1, NAVY); b3(c, sendT, 250, 680, 40, NAVY, 740, 'PJS600');
   line(c, [[80, 880], [1000, 880]], 3, 'rgba(22,33,58,.15)');
   t3(c, q, 80, 990, 64, 920);
-  c.beginPath(); c.roundRect(80, 1110, 920, 110, 55); c.fillStyle = OR3; c.fill(); c.font = '44px PJS800'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(btn, W / 2, 1180); c.textAlign = 'left';
+  c.beginPath(); c.roundRect(80, 1110, 920, 110, 55); c.fillStyle = OR3; c.fill(); c.font = '42px PJS800'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(btn, W / 2, 1180); c.textAlign = 'left';
   brand3(c, H - 70); }

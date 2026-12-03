@@ -27,4 +27,4 @@ PRM.forEach(([title, pr, res, tip], i) => slide(c => {
   box3(c, 80, py + 105, 920, rh, '#eef3fd', BL3, 3, 24); b3(c, res, 115, py + 160, 32, NAVY, 850, 'PJS400');
   if (i === 0) note3(c, 'tempel di ChatGPT, Gemini, atau AI favoritmu', 100, Math.min(py + 105 + rh + 70, H - 30), 40, BL3, -.02);
 }));
-slide(c => ctaSlide3(c, 'Simpan carousel ini. Buka lagi pas kerjaan toko numpuk.', 'Kirim ke teman yang punya usaha.', 'Mau kerjaan rutin tokomu *dibantu sistem*?'));
+slide(c => ctaSlide3(c, 'Simpan carousel ini. Buka lagi pas kerjaan toko numpuk.', 'Kirim ke teman yang punya usaha.'));
